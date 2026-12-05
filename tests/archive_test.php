@@ -206,6 +206,7 @@ final class archive_test extends \advanced_testcase {
         $reviewer = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
         $generator = $this->getDataGenerator()->get_plugin_generator('mod_workshop');
         $generator->create_assessment($id, $reviewer->id, ['grade' => 50.0]);
+        // Allocated but not assessed yet: no grade.
         $generator->create_assessment($id, $this->teacher->id);
 
         $csv = (new archive($this->workshop))->files()['submissions.csv'][0];
@@ -213,7 +214,7 @@ final class archive_test extends \advanced_testcase {
         $rows = array_map(fn($line) => str_getcsv($line, ',', '"', ''), $lines);
 
         $this->assertSame(
-            ['Folder', 'Author', 'Title', 'Last modified', 'Grade for submission (out of 80)', 'Assessments'],
+            ['Folder', 'Author', 'Title', 'Last modified', 'Grade for submission (out of 80)', 'Assessments received'],
             $rows[0]
         );
         $this->assertCount(3, $rows);
@@ -222,7 +223,7 @@ final class archive_test extends \advanced_testcase {
         $this->assertSame('Amira Benali', $amira[1]);
         $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $amira[3]);
         $this->assertSame('40.00', $amira[4]);
-        $this->assertSame('2', $amira[5]);
+        $this->assertSame('1', $amira[5]);
         $tom = array_values(array_filter($rows, fn($r) => $r[2] === 'Rivers'))[0];
         $this->assertSame('', $tom[4]);
         $this->assertSame('0', $tom[5]);

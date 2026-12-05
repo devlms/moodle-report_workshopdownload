@@ -19,7 +19,7 @@ Peer review climate essays submissions.zip
     ...
 ```
 
-- **submissions.csv**: folder, author, title, last modified (YYYY-MM-DD HH:MM, so it sorts), grade for submission out of the workshop's maximum (an override wins over the calculated grade), and how many assessments it got. Cells that would start a spreadsheet formula (=, +, -, @) get a leading apostrophe. UTF-8 with a byte order mark so Excel shows accents.
+- **submissions.csv**: folder, author, title, last modified (YYYY-MM-DD HH:MM, so it sorts), grade for submission out of the workshop's maximum (an override wins over the calculated grade), and how many assessments it has received (reviews allocated but not done yet are not counted). Cells that would start a spreadsheet formula (=, +, -, @) get a leading apostrophe. UTF-8 with a byte order mark so Excel shows accents.
 - Folders are "Lastname Firstname - Title". Characters Windows refuses are removed, long names are cut at 100 characters, and a second folder with the same name gets " (2)".
 - Example submissions are left out.
 

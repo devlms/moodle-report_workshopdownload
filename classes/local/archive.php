@@ -223,7 +223,7 @@ class archive {
     }
 
     /**
-     * Number of assessments per submission.
+     * Number of assessments received per submission. Allocation adds rows with no grade, so those are left out.
      *
      * @return int[]
      */
@@ -233,7 +233,7 @@ class archive {
             "SELECT a.submissionid, COUNT(a.id)
                FROM {workshop_assessments} a
                JOIN {workshop_submissions} s ON s.id = a.submissionid
-              WHERE s.workshopid = :workshopid AND s.example = 0
+              WHERE s.workshopid = :workshopid AND s.example = 0 AND a.grade IS NOT NULL
            GROUP BY a.submissionid",
             ['workshopid' => $this->workshop->id]
         );

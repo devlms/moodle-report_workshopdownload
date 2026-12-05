@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['assessments'] = 'Assessments';
+$string['assessments'] = 'Assessments received';
 $string['attachments'] = 'Attached files';
 $string['author'] = 'Author';
 $string['download'] = 'Download zip';
