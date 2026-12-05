@@ -19,7 +19,7 @@ Peer review climate essays submissions.zip
     ...
 ```
 
-- **submissions.csv**: folder, author, title, last modified (YYYY-MM-DD HH:MM, so it sorts), grade for submission out of the workshop's maximum (an override wins over the calculated grade), and how many assessments it got. UTF-8 with a byte order mark so Excel shows accents.
+- **submissions.csv**: folder, author, title, last modified (YYYY-MM-DD HH:MM, so it sorts), grade for submission out of the workshop's maximum (an override wins over the calculated grade), and how many assessments it got. Cells that would start a spreadsheet formula (=, +, -, @) get a leading apostrophe. UTF-8 with a byte order mark so Excel shows accents.
 - Folders are "Lastname Firstname - Title". Characters Windows refuses are removed, long names are cut at 100 characters, and a second folder with the same name gets " (2)".
 - Example submissions are left out.
 
@@ -43,7 +43,7 @@ Copy the folder to `report/workshopdownload` (on Moodle 5.1 and later: `public/r
 
 ## Tests
 
-PHPUnit (14 tests: folders, names, duplicates, unsafe characters, hidden names, groups, grades, the zip itself, the log event) and Behat (5 scenarios: download, separate groups, a teacher in no group, an empty workshop, students), with an axe accessibility check. CI runs Moodle 4.5 to 5.3 on PostgreSQL and MariaDB.
+PHPUnit (15 tests: folders, names, duplicates, unsafe characters, hidden names, spreadsheet formulas, groups, grades, the zip itself, the log event) and Behat (5 scenarios: download, separate groups, a teacher in no group, an empty workshop, students), with an axe accessibility check. CI runs Moodle 4.5 to 5.3 on PostgreSQL and MariaDB.
 
 ## Sponsors
 

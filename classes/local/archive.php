@@ -299,6 +299,12 @@ class archive {
         }
         fputcsv($out, array_values($head), ',', '"', '');
         foreach ($rows as $row) {
+            // Folder, author and title come from users: a leading = + - @ would run as a formula.
+            foreach ([0, 1, 2] as $i) {
+                if (preg_match('/^[=+\-@\t\r]/', $row[$i])) {
+                    $row[$i] = "'" . $row[$i];
+                }
+            }
             if (!$names) {
                 unset($row[1]);
             }

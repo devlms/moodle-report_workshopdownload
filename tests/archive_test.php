@@ -228,6 +228,17 @@ final class archive_test extends \advanced_testcase {
         $this->assertSame('0', $tom[5]);
     }
 
+    public function test_csv_cells_that_start_a_formula_are_made_text(): void {
+        $this->submit('Amira', '+Benali', '=HYPERLINK("http://x.test","Click")', ['grade' => 50.0]);
+
+        $csv = (new archive($this->workshop))->files()['submissions.csv'][0];
+        $rows = array_map(fn($line) => str_getcsv($line, ',', '"', ''), explode("\n", trim($csv)));
+        $this->assertSame("'=HYPERLINK(\"http://x.test\",\"Click\")", $rows[1][2]);
+        $this->assertSame('Amira +Benali', $rows[1][1]);
+        $this->assertStringStartsWith("'+Benali", $rows[1][0]);
+        $this->assertSame('40.00', $rows[1][4]);
+    }
+
     public function test_grade_override_wins(): void {
         $this->submit('Amira', 'Benali', 'Water cycle', ['grade' => 50.0, 'gradeover' => 100.0]);
 
