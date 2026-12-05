@@ -153,7 +153,7 @@ final class archive_test extends \advanced_testcase {
     }
 
     public function test_without_author_names_folders_are_numbered_and_names_are_hidden(): void {
-        [$amira, $id] = $this->submit('Amira', 'Benali', 'Water cycle');
+        $this->submit('Amira', 'Benali', 'Water cycle');
         $this->submit('Tom', 'Hart', 'Rivers');
         $roleid = $this->getDataGenerator()->create_role();
         assign_capability('mod/workshop:viewallsubmissions', CAP_ALLOW, $roleid, $this->workshop->context->id);

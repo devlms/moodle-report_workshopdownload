@@ -72,18 +72,18 @@ if (!$ingroup) {
     echo $OUTPUT->notification(get_string('nosubmissions', 'report_workshopdownload'), 'info', false);
 } else {
     $summary = $archive->summary();
-    echo html_writer::tag('p', get_string('summary', 'report_workshopdownload', (object) [
+    echo html_writer::tag('p', html_writer::tag('strong', get_string('summary', 'report_workshopdownload', (object) [
         'submissions' => $summary->submissions,
         'files' => $summary->files,
         'size' => display_size($summary->bytes),
-    ]), ['class' => 'fw-bold font-weight-bold']);
+    ])));
     echo html_writer::tag('p', get_string('intro', 'report_workshopdownload'));
     if (!$archive->shows_names()) {
         echo $OUTPUT->notification(get_string('withoutnames', 'report_workshopdownload'), 'info', false);
     }
     echo html_writer::link(
         new moodle_url($url, ['group' => $groupid, 'download' => 1, 'sesskey' => sesskey()]),
-        $OUTPUT->pix_icon('t/download', '', 'moodle', ['class' => 'me-1 mr-1']) .
+        $OUTPUT->pix_icon('t/download', '') . ' ' .
             get_string('download', 'report_workshopdownload'),
         ['class' => 'btn btn-primary']
     );
