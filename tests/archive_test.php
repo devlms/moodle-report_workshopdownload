@@ -18,6 +18,8 @@ namespace report_workshopdownload;
 
 use report_workshopdownload\local\archive;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\report_workshopdownload\local\archive::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\report_workshopdownload\event\submissions_downloaded::class)]
 /**
  * Tests for the submissions archive.
  *
